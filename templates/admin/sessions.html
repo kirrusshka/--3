@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Управление учебными сессиями</h2>
+
+<h3>Добавить сессию</h3>
+<form method="post" action="{{ url_for('admin_sessions_add') }}" style="margin-bottom: 30px; display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end;">
+    <div class="filter-group">
+        <label>Название сессии</label>
+        <input type="text" name="name" placeholder="Например: Зимняя 2025" required style="width: 200px;">
+    </div>
+    <div class="filter-group">
+        <label>Дата начала</label>
+        <input type="date" name="start_date" required>
+    </div>
+    <div class="filter-group">
+        <label>Дата окончания</label>
+        <input type="date" name="end_date" required>
+    </div>
+    <button type="submit">Добавить</button>
+</form>
+
+<h3>Список сессий</h3>
+<table>
+    <thead>
+        <tr><th>Название</th><th>Дата начала</th><th>Дата окончания</th><th>Текущая</th><th>Действия</th></tr>
+    </thead>
+    <tbody>
+    {% for s in sessions %}
+    <tr>
+        <td>{{ s[1] }}</td><td>{{ s[2] }}</td><td>{{ s[3] }}</td>
+        <td>{% if s[4] == 1 %}✅ Да{% else %}❌ Нет{% endif %}</td>
+        <td>
+            {% if s[4] != 1 %}
+            <a href="{{ url_for('admin_sessions_set_current', session_id=s[0]) }}" class="btn" style="background: #10b981;">Сделать текущей</a>
+            {% endif %}
+            <a href="{{ url_for('admin_sessions_delete', session_id=s[0]) }}" class="btn" onclick="return confirm('Удалить сессию?')" style="background: #dc2626;">Удалить</a>
+        </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+<a href="{{ url_for('admin') }}" class="btn">Назад</a>
+{% endblock %}

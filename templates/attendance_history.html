@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>История ведомостей посещаемости</h2>
+
+<form method="get" class="filters">
+    <div class="filter-group">
+        <label>Дата</label>
+        <input type="date" name="date_filter" value="{{ date_filter }}" onchange="this.form.submit()">
+    </div>
+    <div class="filter-group">
+        <label>Дисциплина</label>
+        <select name="discipline_filter" onchange="this.form.submit()">
+            <option value="">Все дисциплины</option>
+            {% for d in disciplines %}
+            <option value="{{ d[0] }}" {% if discipline_filter|string == d[0]|string %}selected{% endif %}>{{ d[1] }}</option>
+            {% endfor %}
+        </select>
+    </div>
+</form>
+
+{% if records %}
+<table>
+    <thead><tr><th>Дата</th><th>Студент</th><th>Дисциплина</th><th>Статус</th><th>Оценка</th></tr></thead>
+    <tbody>
+    {% for r in records %}
+    <tr>
+        <td>{{ r[0] }}</td><td>{{ r[1] }}</td><td>{{ r[2] }}</td>
+        <td>{% if r[3] == 'Был' %}<span class="badge badge-success">{{ r[3] }}</span>
+            {% elif r[3] == 'Не был' %}<span class="badge badge-danger">{{ r[3] }}</span>
+            {% else %}<span class="badge badge-warning">{{ r[3] }}</span>{% endif %}</td>
+        <td>{{ r[4] if r[4] else '—' }}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="empty-message">Нет записей</p>
+{% endif %}
+
+<a href="{{ url_for('attendance') }}" class="btn btn-secondary">К заполнению ведомости</a>
+{% endblock %}

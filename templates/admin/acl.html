@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Управление правами доступа (ACL)</h2>
+
+<h3>Добавить право</h3>
+<form method="post" style="margin-bottom: 30px; display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end;">
+    <div class="filter-group">
+        <label>Пользователь</label>
+        <select name="user_id" required>
+            <option value="">Выберите пользователя</option>
+            {% for u in users %}
+            <option value="{{ u[0] }}">{{ u[1] }} ({{ u[2] }})</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="filter-group">
+        <label>Ресурс</label>
+        <select name="resource" required>
+            <option value="">Выберите ресурс</option>
+            {% for r in resources %}
+            <option value="{{ r }}">{{ r }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="filter-group">
+        <label>Право</label>
+        <select name="permission" required>
+            {% for p in permissions %}
+            <option value="{{ p }}">{{ p }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <button type="submit" name="add_acl">Добавить</button>
+</form>
+
+<h3>Список прав доступа</h3>
+<table>
+    <thead>
+        <tr><th>Пользователь</th><th>ФИО</th><th>Ресурс</th><th>Право</th><th>Действия</th></tr>
+    </thead>
+    <tbody>
+    {% for a in acl_list %}
+    <tr>
+        <td>{{ a[1] }}</td><td>{{ a[2] }}</td><td>{{ a[3] }}</td><td>{{ a[4] }}</td>
+        <td>
+            <form method="post" style="display: inline;">
+                <button type="submit" name="delete_acl" value="{{ a[0] }}" onclick="return confirm('Удалить право?')" style="background: #dc2626;">Удалить</button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+<a href="{{ url_for('admin') }}" class="btn">Назад</a>
+{% endblock %}

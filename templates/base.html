@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Виртуальный деканат</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Виртуальный деканат</h1>
+            <div class="header-subtitle">Система управления учебным процессом</div>
+            {% if session.user_name %}
+            <div class="user-info">
+                <span class="user-name">
+                    {{ session.user_name }}
+                    <span class="user-role">{{ session.user_role }}</span>
+                </span>
+                <a href="{{ url_for('logout') }}" class="btn btn-secondary">Выйти</a>
+            </div>
+            {% endif %}
+        </div>
+        
+        {% if session.user_name %}
+        <div class="nav">
+            <a href="{{ url_for('dashboard') }}">Главная</a>
+        </div>
+        {% endif %}
+        
+        <div class="content">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+            
+            {% block content %}{% endblock %}
+        </div>
+        
+        <div class="footer">
+            <p>Виртуальный деканат | Лабораторная работа: идентификация, аутентификация, ACL, ролевое управление</p>
+        </div>
+    </div>
+</body>
+</html>

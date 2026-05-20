@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Расписание экзаменов</h2>
+
+{% if exams %}
+<table>
+    <thead>
+        <tr>
+            <th>Дисциплина</th>
+            <th>Дата экзамена</th>
+            <th>Время экзамена</th>
+            <th>Аудитория</th>
+            <th>Преподаватель</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for e in exams %}
+    <tr>
+        <td>{{ e[0] }}</td>
+        <td>{{ e[1] }}</td>
+        <td>{{ e[2] }}</td>
+        <td>{{ e[3] }}</td>
+        <td>{{ e[4] }}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="empty-message">Расписание экзаменов не найдено</p>
+{% endif %}
+
+<div style="margin-top: 20px;">
+    <a href="{{ url_for('dashboard') }}" class="btn btn-outline">Назад к рабочему столу</a>
+</div>
+{% endblock %}

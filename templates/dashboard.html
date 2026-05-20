@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Рабочий стол</h2>
+
+<h3 style="margin-bottom: 15px;">Доступные разделы</h3>
+<div class="dashboard-grid">
+    {% if 'exam_schedule' in available %}
+    <a href="{{ url_for('exam_schedule') }}" class="card">
+        <h3>Расписание экзаменов</h3>
+        <p>Просмотр расписания экзаменов</p>
+    </a>
+    {% endif %}
+    {% if 'debts' in available %}
+    <a href="{{ url_for('student_debts') }}" class="card">
+        <h3>Академические задолженности</h3>
+        <p>Просмотр ваших задолженностей</p>
+    </a>
+    {% endif %}
+</div>
+
+{% if role == 'admin' %}
+<div style="margin-top: 24px;">
+    <a href="{{ url_for('admin') }}" class="btn">Панель управления администратора</a>
+</div>
+{% elif role == 'dean' %}
+<div style="margin-top: 24px;">
+    <a href="{{ url_for('dean_dashboard') }}" class="btn">Панель управления декана</a>
+</div>
+{% endif %}
+{% endblock %}

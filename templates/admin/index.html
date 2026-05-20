@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Панель управления администратора</h2>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-number">{{ students_count }}</div>
+        <div class="stat-label">Студентов</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ groups_count }}</div>
+        <div class="stat-label">Групп</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ disciplines_count }}</div>
+        <div class="stat-label">Дисциплин</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ users_count }}</div>
+        <div class="stat-label">Пользователей</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ records_count }}</div>
+        <div class="stat-label">Записей ведомостей</div>
+    </div>
+</div>
+
+<h3 style="margin-top: 30px; margin-bottom: 15px;">Локальные представления</h3>
+<div class="dashboard-grid">
+    <a href="{{ url_for('scholarship') }}" class="card">
+        <h3>Начисление стипендии</h3>
+        <p>Студенты с оценками 4 и 5</p>
+    </a>
+    <a href="{{ url_for('attendance') }}" class="card">
+        <h3>Ведомость посещаемости</h3>
+        <p>Отметка посещаемости и оценок</p>
+    </a>
+    <a href="{{ url_for('exam_schedule') }}" class="card">
+        <h3>Расписание экзаменов</h3>
+        <p>Просмотр расписания</p>
+    </a>
+    <a href="{{ url_for('debts') }}" class="card">
+        <h3>Академические задолженности</h3>
+        <p>Студенты с долгами</p>
+    </a>
+</div>
+
+<h3 style="margin-top: 30px; margin-bottom: 15px;">Администрирование</h3>
+<div class="dashboard-grid">
+    <a href="{{ url_for('admin_users') }}" class="card">
+        <h3>Пользователи</h3>
+        <p>Управление пользователями и ролями</p>
+    </a>
+    <a href="{{ url_for('admin_students') }}" class="card">
+        <h3>Студенты</h3>
+        <p>Добавление, редактирование, удаление</p>
+    </a>
+    <a href="{{ url_for('admin_groups') }}" class="card">
+        <h3>Группы</h3>
+        <p>Управление учебными группами</p>
+    </a>
+    <a href="{{ url_for('admin_disciplines') }}" class="card">
+        <h3>Дисциплины</h3>
+        <p>Управление учебными дисциплинами</p>
+    </a>
+    <a href="{{ url_for('admin_grades') }}" class="card">
+        <h3>Оценки</h3>
+        <p>Управление успеваемостью</p>
+    </a>
+    <a href="{{ url_for('admin_acl') }}" class="card">
+        <h3>Права доступа (ACL)</h3>
+        <p>Управление правами пользователей</p>
+    </a>
+    <a href="{{ url_for('admin_sessions') }}" class="card">
+        <h3>Сессии</h3>
+        <p>Управление учебными сессиями</p>
+    </a>
+    <a href="{{ url_for('exam_schedule_manage') }}" class="card">
+        <h3>Управление расписанием</h3>
+        <p>Добавление, редактирование экзаменов</p>
+    </a>
+    <a href="{{ url_for('debts_manage') }}" class="card">
+        <h3>Управление задолженностями</h3>
+        <p>Просмотр и экспорт должников</p>
+    </a>
+    <a href="{{ url_for('reports_progress') }}" class="card">
+        <h3>Статистика успеваемости</h3>
+        <p>Средние баллы и задолженности</p>
+    </a>
+    <a href="{{ url_for('reports_attendance_stats') }}" class="card">
+        <h3>Статистика посещаемости</h3>
+        <p>Процент посещаемости по группам</p>
+    </a>
+</div>
+
+<div style="margin-top: 30px;">
+    <a href="{{ url_for('dashboard') }}" class="btn btn-outline">Назад к рабочему столу</a>
+</div>
+{% endblock %}

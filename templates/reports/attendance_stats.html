@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Статистика посещаемости</h2>
+
+<form method="get" class="filters">
+    <div class="filter-group">
+        <label>Группа</label>
+        <select name="group_id" onchange="this.form.submit()">
+            <option value="">Все группы</option>
+            {% for g in groups %}
+            <option value="{{ g[0] }}" {% if group_id|string == g[0]|string %}selected{% endif %}>{{ g[1] }}</option>
+            {% endfor %}
+        </select>
+    </div>
+</form>
+
+{% if group_id %}
+<h3>Посещаемость по студентам</h3>
+<table>
+    <thead>
+        <tr><th>Студент</th><th>Присутствовал</th><th>Всего занятий</th><th>Процент</th></tr>
+    </thead>
+    <tbody>
+    {% for s in stats %}
+    <tr>
+        <td>{{ s[0] }}</td>
+        <td>{{ s[1] }}</td>
+        <td>{{ s[2] }}</td>
+        <td><strong>{{ s[3] }}%</strong></td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<h3>Процент посещаемости по группам</h3>
+<table>
+    <thead>
+        <tr><th>Группа</th><th>Процент посещаемости</th></tr>
+    </thead>
+    <tbody>
+    {% for g in stats %}
+    <tr>
+        <td>{{ g[0] }}</td>
+        <td><strong>{{ g[1] }}%</strong></td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endif %}
+
+<div style="margin-top: 30px;">
+    {% if session.user_role == 'dean' %}
+    <a href="{{ url_for('dean_dashboard') }}" class="btn btn-outline">Назад к панели декана</a>
+    {% else %}
+    <a href="{{ url_for('admin') }}" class="btn btn-outline">Назад к панели администратора</a>
+    {% endif %}
+</div>
+{% endblock %}

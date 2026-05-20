@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Мои академические задолженности</h2>
+
+{% if debts %}
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>Дисциплина</th>
+            <th>Тип задолженности</th>
+            <th>Сессия</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for d in debts %}
+    <tr>
+        <td>{{ d[0] }}</td>
+        <td>
+            {% if d[3] is not none and d[3] < 3 %}
+                <span class="badge badge-danger">Экзамен: оценка {{ d[3] }}</span>
+            {% elif d[4] == 'не сдано' %}
+                <span class="badge badge-danger">Зачёт не сдан</span>
+            {% else %}
+                <span class="badge badge-danger">{{ d[1] }}</span>
+            {% endif %}
+        </td>
+        <td>{{ d[2] }}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div class="empty-message">
+    <p>У вас нет академических задолженностей.</p>
+    <p style="margin-top: 10px; font-size: 13px;">Все экзамены и зачёты сданы успешно!</p>
+</div>
+{% endif %}
+
+<div style="margin-top: 30px;">
+    <a href="{{ url_for('dashboard') }}" class="btn btn-outline">Назад к рабочему столу</a>
+</div>
+{% endblock %}

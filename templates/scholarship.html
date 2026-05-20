@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Начисление стипендии</h2>
+
+<div style="margin-bottom: 15px;">
+    <a href="{{ url_for('scholarship_export') }}" class="btn btn-secondary">Экспорт в CSV</a>
+</div>
+
+{% if students %}
+<table>
+    <thead><tr><th>Студент</th><th>Группа</th><th>Номер зачётки</th><th>Средний балл</th></tr></thead>
+    <tbody>
+    {% for s in students %}
+    <tr><td>{{ s[1] }}</td><td>{{ s[2] }}</td><td>{{ s[3] }}</td><td>{{ s[4] }}</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="empty-message">Нет студентов, соответствующих критериям стипендии</p>
+{% endif %}
+{% endblock %}

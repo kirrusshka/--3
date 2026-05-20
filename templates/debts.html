@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Академические задолженности</h2>
+
+{% if role == 'teacher' %}
+<p class="filter-info">Показаны задолженности только по вашим дисциплинам</p>
+{% endif %}
+
+{% if debts %}
+<table>
+    <thead>
+        <tr><th>Студент</th><th>Группа</th><th>Дисциплина</th><th>Тип задолженности</th></tr>
+    </thead>
+    <tbody>
+    {% for d in debts %}
+    <tr>
+        <td>{{ d[0] }}</td>
+        <td>{{ d[1] }}</td>
+        <td>{{ d[2] }}</td>
+        <td>{{ d[3] }}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="empty-message">Задолженностей нет</p>
+{% endif %}
+{% endblock %}

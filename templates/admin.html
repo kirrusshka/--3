@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Панель управления</h2>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-number">{{ students_count }}</div>
+        <div class="stat-label">Студентов</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ groups_count }}</div>
+        <div class="stat-label">Групп</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ disciplines_count }}</div>
+        <div class="stat-label">Дисциплин</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ users_count }}</div>
+        <div class="stat-label">Пользователей</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ records_count }}</div>
+        <div class="stat-label">Записей ведомостей</div>
+    </div>
+</div>
+
+<div class="dashboard-grid">
+    <a href="{{ url_for('admin_students') }}" class="card">
+        <h3>Студенты</h3>
+        <p>Добавление, редактирование, удаление</p>
+    </a>
+    <a href="{{ url_for('admin_groups') }}" class="card">
+        <h3>Группы</h3>
+        <p>Управление учебными группами</p>
+    </a>
+    <a href="{{ url_for('admin_disciplines') }}" class="card">
+        <h3>Дисциплины</h3>
+        <p>Управление учебными дисциплинами</p>
+    </a>
+    <a href="{{ url_for('admin_users') }}" class="card">
+        <h3>Пользователи</h3>
+        <p>Управление доступом</p>
+    </a>
+</div>
+
+<div style="margin-top: 30px;">
+    <a href="{{ url_for('dashboard') }}" class="btn btn-outline">Назад к рабочему столу</a>
+</div>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Статистика успеваемости</h2>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-number">{{ debt_percent }}%</div>
+        <div class="stat-label">Процент задолженностей</div>
+    </div>
+</div>
+
+<div class="dashboard-grid" style="margin-top: 30px;">
+    <div class="card">
+        <h3>Средний балл по группам</h3>
+        <table style="margin: 10px 0; width: 100%;">
+            {% for g in groups_avg %}
+            <tr>
+                <td style="padding: 6px 0;">{{ g[0] }}</td>
+                <td style="text-align: right; padding: 6px 0;"><strong>{{ g[1] }}</strong></td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+    <div class="card">
+        <h3>Средний балл по дисциплинам</h3>
+        <table style="margin: 10px 0; width: 100%;">
+            {% for d in disciplines_avg %}
+            <tr>
+                <td style="padding: 6px 0;">{{ d[0] }}</td>
+                <td style="text-align: right; padding: 6px 0;"><strong>{{ d[1] }}</strong></td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</div>
+
+<div style="margin-top: 30px;">
+    {% if session.user_role == 'dean' %}
+    <a href="{{ url_for('dean_dashboard') }}" class="btn btn-outline">Назад к панели декана</a>
+    {% else %}
+    <a href="{{ url_for('admin') }}" class="btn btn-outline">Назад к панели администратора</a>
+    {% endif %}
+</div>
+{% endblock %}

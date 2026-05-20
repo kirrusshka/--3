@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход — Виртуальный деканат</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body style="background: #eef2f7; display: flex; align-items: center; justify-content: center; min-height: 100vh;">
+    <div class="login-container">
+        <h2>Виртуальный деканат</h2>
+        
+        {% if error %}
+        <div class="alert alert-error">{{ error }}</div>
+        {% endif %}
+        
+        <form method="post">
+            <div class="form-group">
+                <label>Логин</label>
+                <input type="text" name="username" required autofocus>
+            </div>
+            <div class="form-group">
+                <label>Пароль</label>
+                <input type="password" name="password" required>
+            </div>
+            <button type="submit" style="width: 100%;">Войти</button>
+        </form>
+        
+        <div class="test-credentials">
+            <strong>Тестовые учётные записи</strong>
+            <div class="cred-row">admin / 123 — Администратор</div>
+            <div class="cred-row">dean / 123 — Декан</div>
+            <div class="cred-row">teacher / 123 — Преподаватель</div>
+            <div class="cred-row">student / 123 — Студент</div>
+        </div>
+    </div>
+</body>
+</html>

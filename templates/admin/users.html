@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Управление пользователями</h2>
+
+<h3>Добавить пользователя</h3>
+<form method="post" style="margin-bottom: 30px; display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end;">
+    <div class="filter-group">
+        <label>Логин</label>
+        <input type="text" name="username" placeholder="Логин" required style="width: 150px;">
+    </div>
+    <div class="filter-group">
+        <label>Пароль</label>
+        <input type="password" name="password" placeholder="Пароль" required style="width: 120px;">
+    </div>
+    <div class="filter-group">
+        <label>ФИО</label>
+        <input type="text" name="full_name" placeholder="ФИО" required style="width: 200px;">
+    </div>
+    <div class="filter-group">
+        <label>Роль</label>
+        <select name="role">
+            <option value="admin">Администратор</option>
+            <option value="dean">Декан</option>
+            <option value="teacher">Преподаватель</option>
+            <option value="student">Студент</option>
+        </select>
+    </div>
+    <button type="submit" name="add">Добавить</button>
+</form>
+
+<h3>Список пользователей</h3>
+<table>
+    <thead>
+        <tr><th>Логин</th><th>ФИО</th><th>Роль</th><th>Сменить роль</th><th>Действия</th></tr>
+    </thead>
+    <tbody>
+    {% for u in users %}
+    <tr>
+        <form method="post" style="display: flex; gap: 8px; align-items: center;">
+            <td>{{ u[1] }}</td>
+            <td>{{ u[2] }}</td>
+            <td>{{ u[3] }}</td>
+            <td>
+                <input type="hidden" name="user_id" value="{{ u[0] }}">
+                <select name="new_role">
+                    <option value="admin" {% if u[3]=='admin' %}selected{% endif %}>admin</option>
+                    <option value="dean" {% if u[3]=='dean' %}selected{% endif %}>dean</option>
+                    <option value="teacher" {% if u[3]=='teacher' %}selected{% endif %}>teacher</option>
+                    <option value="student" {% if u[3]=='student' %}selected{% endif %}>student</option>
+                </select>
+            </td>
+            <td>
+                <button type="submit" name="change_role">Сменить</button>
+                <button type="submit" name="delete" value="{{ u[0] }}" onclick="return confirm('Удалить пользователя?')" style="background: #dc2626;">Удалить</button>
+            </td>
+        </form>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+<a href="{{ url_for('admin') }}" class="btn">Назад</a>
+{% endblock %}

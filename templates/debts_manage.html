@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Управление академическими задолженностями</h2>
+
+<form method="get" class="filters">
+    <div class="filter-group">
+        <label>Группа</label>
+        <select name="group_filter" onchange="this.form.submit()">
+            <option value="">Все группы</option>
+            {% for g in groups %}
+            <option value="{{ g[0] }}" {% if group_filter|string == g[0]|string %}selected{% endif %}>{{ g[1] }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="filter-group">
+        <label>Дисциплина</label>
+        <select name="discipline_filter" onchange="this.form.submit()">
+            <option value="">Все дисциплины</option>
+            {% for d in disciplines %}
+            <option value="{{ d[0] }}" {% if discipline_filter|string == d[0]|string %}selected{% endif %}>{{ d[1] }}</option>
+            {% endfor %}
+        </select>
+    </div>
+</form>
+
+<div style="margin-bottom: 20px;">
+    <a href="{{ url_for('debts_retake', group_filter=group_filter, discipline_filter=discipline_filter) }}" class="btn btn-secondary">Сформировать список на пересдачу (CSV)</a>
+</div>
+
+{% if debts %}
+<table>
+    <thead>
+        <tr><th>Студент</th><th>Группа</th><th>Дисциплина</th><th>Тип задолженности</th><th>Сессия</th></tr>
+    </thead>
+    <tbody>
+    {% for d in debts %}
+    <tr>
+        <td>{{ d[1] }}</td>
+        <td>{{ d[2] }}</td>
+        <td>{{ d[3] }}</td>
+        <td>{{ d[5] }}</td>
+        <td>{{ d[6] }}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="empty-message">Задолженностей нет</p>
+{% endif %}
+
+<a href="{{ url_for('dashboard') }}" class="btn">Назад</a>
+{% endblock %}

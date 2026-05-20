@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Управление студентами</h2>
+
+<h3>Добавить студента</h3>
+<form method="post" style="margin-bottom: 30px;">
+    <div class="form-group"><input type="text" name="full_name" placeholder="ФИО" required></div>
+    <div class="form-group"><input type="text" name="student_card" placeholder="Номер зачётки"></div>
+    <div class="form-group">
+        <select name="group_id">
+            <option value="">Выберите группу</option>
+            {% for g in groups %}
+            <option value="{{ g[0] }}">{{ g[1] }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <button type="submit" name="add">Добавить</button>
+</form>
+
+<h3>Список студентов</h3>
+<table>
+    <thead>
+        <tr><th>ФИО</th><th>Номер зачётки</th><th>Группа</th><th>Действия</th></tr>
+    </thead>
+    <tbody>
+    {% for s in students %}
+    <tr>
+        <form method="post" style="display: inline;">
+            <td><input type="text" name="full_name" value="{{ s[1] }}" style="width: 200px;"></td>
+            <td><input type="text" name="student_card" value="{{ s[2] }}" style="width: 120px;"></td>
+            <td>
+                <select name="group_id">
+                    <option value="">Без группы</option>
+                    {% for g in groups %}
+                    <option value="{{ g[0] }}" {% if s[4] == g[0] %}selected{% endif %}>{{ g[1] }}</option>
+                    {% endfor %}
+                </select>
+            </td>
+            <td>
+                <button type="submit" name="edit" value="{{ s[0] }}">Сохранить</button>
+                <button type="submit" name="delete" value="{{ s[0] }}" onclick="return confirm('Удалить студента?')">Удалить</button>
+            </td>
+        </form>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+<a href="{{ url_for('admin') }}" class="btn">Назад</a>
+{% endblock %}

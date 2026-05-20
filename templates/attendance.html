@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Ведомость посещаемости</h2>
+
+<form method="get" class="filters">
+    <div class="filter-group">
+        <label>Учебная группа</label>
+        <select name="group_id" onchange="this.form.submit()">
+            <option value="">Выберите группу</option>
+            {% for g in groups %}
+            <option value="{{ g[0] }}" {% if selected_group|string == g[0]|string %}selected{% endif %}>{{ g[1] }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="filter-group">
+        <label>Дисциплина</label>
+        <select name="discipline_id" onchange="this.form.submit()">
+            <option value="">Выберите дисциплину</option>
+            {% for d in disciplines %}
+            <option value="{{ d[0] }}" {% if selected_discipline|string == d[0]|string %}selected{% endif %}>{{ d[1] }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="filter-group">
+        <label>Сессия</label>
+        <select name="session_id" onchange="this.form.submit()">
+            {% for s in sessions %}
+            <option value="{{ s[0] }}" {% if selected_session|string == s[0]|string %}selected{% endif %}>{{ s[1] }}</option>
+            {% endfor %}
+        </select>
+    </div>
+</form>
+
+{% if students %}
+<h3>Список студентов группы</h3>
+<form method="post">
+    <input type="hidden" name="group_id" value="{{ selected_group }}">
+    <input type="hidden" name="discipline_id" value="{{ selected_discipline }}">
+    <input type="hidden" name="session_id" value="{{ selected_session }}">
+    
+    <div class="form-group">
+        <label>Дата занятия</label>
+        <input type="date" name="date" required>
+    </div>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>Студент</th>
+                <th>Посещаемость</th>
+                <th>Оценка</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for s in students %}
+            <tr>
+                <td>{{ s[1] }}</td>
+                <td>
+                    <select name="attendance_{{ s[0] }}">
+                        <option value="Был">Был</option>
+                        <option value="Не был">Не был</option>
+                        <option value="Болел">Болел</option>
+                    </select>
+                </td>
+                <td>
+                    <select name="grade_{{ s[0] }}">
+                        <option value="">—</option>
+                        <option value="2">2 (неудовлетворительно)</option>
+                        <option value="3">3 (удовлетворительно)</option>
+                        <option value="4">4 (хорошо)</option>
+                        <option value="5">5 (отлично)</option>
+                    </select>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <button type="submit">Сохранить ведомость</button>
+</form>
+{% elif selected_group and selected_discipline %}
+<p class="empty-message">Нет студентов в выбранной группе</p>
+{% else %}
+<p class="empty-message">Выберите группу и дисциплину для заполнения ведомости</p>
+{% endif %}
+
+<div style="margin-top: 20px;">
+    <a href="{{ url_for('attendance_history') }}" class="btn btn-secondary">История ведомостей</a>
+</div>
+{% endblock %}

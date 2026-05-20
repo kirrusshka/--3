@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Управление дисциплинами</h2>
+
+<h3>Добавить дисциплину</h3>
+<form method="post">
+    <div class="form-group"><input type="text" name="name" placeholder="Название" required></div>
+    <div class="form-group"><input type="number" name="hours" placeholder="Часы" value="72"></div>
+    <button type="submit" name="add">Добавить</button>
+</form>
+
+<h3>Список дисциплин</h3>
+<table>
+    <thead>
+        <tr><th>Название</th><th>Часы</th><th>Действия</th></tr>
+    </thead>
+    <tbody>
+    {% for d in disciplines %}
+    <tr>
+        <form method="post" style="display: inline;">
+            <td><input type="text" name="name" value="{{ d[1] }}"></td>
+            <td><input type="number" name="hours" value="{{ d[2] }}"></td>
+            <td>
+                <button type="submit" name="edit" value="{{ d[0] }}">Сохранить</button>
+                <button type="submit" name="delete" value="{{ d[0] }}" onclick="return confirm('Удалить дисциплину?')">Удалить</button>
+            </td>
+        </form>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+<a href="{{ url_for('admin') }}" class="btn">Назад</a>
+{% endblock %}
